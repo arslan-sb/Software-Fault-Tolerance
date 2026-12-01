@@ -1,0 +1,58 @@
+# DO NOT CHANGE THIS FILE!!!
+# CHANGED THIS SCRIPT -> YOUR SUBMISSION IS NOT ACCEPTED
+image: se-gitlab.inf.tu-dresden.de:5001/staff/sft-lab/sft-dev:sftlab
+
+build c:
+  stage: build
+  tags:
+    - docker
+    - many-cores
+  script: make c
+  artifacts:
+    paths:
+      - c/rcopy
+    expire_in: 30 mins
+
+build cpp:
+  stage: build
+  tags:
+    - docker
+    - many-cores
+  script: make cpp
+  artifacts:
+    paths:
+      - cpp/rcopy
+    expire_in: 30 mins
+
+build java:
+  stage: build
+  tags:
+    - docker
+    - many-cores
+  script: make java
+  artifacts:
+    paths:
+      - java/build
+    expire_in: 30 mins
+
+build rdiff:
+  stage: build
+  tags:
+    - docker
+    - many-cores
+  script: make rdiff
+  artifacts:
+    paths:
+      - rdiff/rdiff
+    expire_in: 30 mins
+
+test:
+  stage: test
+  tags:
+    - docker
+    - many-cores
+  script:
+    - /grader/run_grader.sh $(pwd) lab-1-rcopy
+
+# DO NOT CHANGE THIS FILE!!!
+# CHANGED THIS SCRIPT -> YOUR SUBMISSION IS NOT ACCEPTED

@@ -1,0 +1,15 @@
+CMakeLists.txt
+
+# compiled binaries
+c/rcopy
+cpp/rcopy
+rdiff/rdiff
+java/build/
+*.o
+*.class
+
+# test files
+big*
+*.r
+f1.txt
+f2.txt
